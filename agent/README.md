@@ -41,7 +41,7 @@ agent/
 | 生成 | `ouzan-generate` | `ouzan_generate` | `04-generate.json` / `.md` + `outputs/` |
 | 校验 | `ouzan-verify` | `ouzan_verify` | `05-verify.md` |
 
-各插件做本阶段的 I/O、事实校验与方法论注入；理解与规划的结构化产物由模型补全，生成阶段调用外部模型 API。
+各插件做本阶段的 I/O、事实校验与方法论注入；理解与规划的结构化产物由模型补全，生成阶段调用即梦画布 CLI。
 
 ## 采集怎么工作
 
@@ -63,19 +63,37 @@ agent/
 工具会从 `ctx.workingDirectory.get(session)` 取会话目录；模型也可以显式传 `runDir` 覆盖。
 五个阶段都遵循同一规则。
 
-## 外部模型 API（生成阶段）
+## 生成阶段
 
-生成阶段**不调用 DSH 自身的模型**：文案走独立 LLM API，图片走独立图像生成 API。
-两个接口都按 OpenAI 兼容格式实现，配置只从环境变量读取：
+- **俄语文案**：由当前会话的 DSH 模型写进 `03-plan.json` 的 `copyRu`，不调用任何外部文案 API。
+- **图片**：调用即梦画布 CLI（`dreamina-canvas`），以 1688 商品主图做图生图，Ozon 参考以 `styleSummary` 文字注入。
+- **确认门禁**：`ouzan_generate` 默认只返回提示词预览，不消耗积分；用户确认后传 `confirmed: true` 才真正生成。
+- **重试上限**：同一镜头累计 2 次后返回 `blocked`，由用户决定换参考图 / 换方向 / 人工修图。
 
-```text
-OUZAN_LLM_BASE_URL / OUZAN_LLM_API_KEY / OUZAN_LLM_MODEL        # chat/completions
-OUZAN_IMAGE_BASE_URL / OUZAN_IMAGE_API_KEY / OUZAN_IMAGE_MODEL  # images/generations
-```
+## 安装与依赖
 
-示例见 [.env.example](.env.example)；复制到客户端 `DSH_HOME/.env`（`%USERPROFILE%\.dsh-ouzan\.env`）。
-先用 `ouzan_generate { dryRun: true }` 检查提示词与配置，再正式生成。图像 API 支持返回
-`b64_json` 或 `url`，参考图通过 `image` 字段传入。
+必装：
+
+| 依赖 | 用途 | 说明 |
+| :--- | :--- | :--- |
+| DeepSeek Harness 桌面版 | 提供 Electron 运行时与 CLI | 分发包不内置，目标机必须已安装 |
+| Google Chrome | 采集 1688、抓 Ozon 参考图 | 插件用 `launchPersistentContext` 驱动系统 Chrome |
+| 即梦画布 CLI `dreamina-canvas` | 生图 | 分发包已内置 `bin/dreamina-canvas.exe`；也可单独安装 |
+
+内置、无需另装：
+
+- `playwright-core`：在 `lib/playwright-core`，插件优先从这里加载；
+- 不需要任何 LLM / 图像 API Key，没有 `.env` 依赖。
+
+安装步骤：
+
+1. 解压分发包（或运行 `ouzan-client-setup.exe`）；
+2. 运行 `install.ps1`，把 profile 装到 `%USERPROFILE%\.dsh-ouzan\profiles\ouzan`；
+3. 把 `.credentials.yaml` 放进 `%USERPROFILE%\.dsh-ouzan`（开发期复用；分发前清空）；
+4. 设置 `DSH_NODE_EXECUTABLE` 与 `DSH_INSTALL_DIR`（指向本机 DSH）；
+5. 运行 `start-ouzan.ps1`，浏览器打开 `http://127.0.0.1:59777/?token=...`；
+6. 新建会话选「鸥赞智能体」；
+7. 首次生图前，在目标机执行 `dreamina-canvas auth login` 完成即梦授权。
 
 ## Ozon 参考分析
 
