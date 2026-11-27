@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "采集",
+    "description": "插件自启 Chrome 打开 1688 商品页，必要时弹出登录确认，采集后归一化写入 01-collect.json。"
+  }
+}

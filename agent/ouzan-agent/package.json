@@ -1,0 +1,43 @@
+{
+  "name": "@local/dsh-ouzan-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "鸥赞智能体：1688 商品采集 → 理解 → 规划 → 生成 → 校验 的 DeepSeek Harness 模式",
+  "exports": {
+    "./collect": "./plugins/collect/index.js",
+    "./understand": "./plugins/understand/index.js",
+    "./reference": "./plugins/reference/index.js",
+    "./plan": "./plugins/plan/index.js",
+    "./generate": "./plugins/generate/index.js",
+    "./verify": "./plugins/verify/index.js",
+    "./collect/locale/*.json": "./plugins/collect/locale/*.json",
+    "./understand/locale/*.json": "./plugins/understand/locale/*.json",
+    "./reference/locale/*.json": "./plugins/reference/locale/*.json",
+    "./plan/locale/*.json": "./plugins/plan/locale/*.json",
+    "./generate/locale/*.json": "./plugins/generate/locale/*.json",
+    "./verify/locale/*.json": "./plugins/verify/locale/*.json",
+    "./collect/icon": "./icon.svg",
+    "./understand/icon": "./icon.svg",
+    "./reference/icon": "./icon.svg",
+    "./plan/icon": "./icon.svg",
+    "./generate/icon": "./icon.svg",
+    "./verify/icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "docs",
+    "shared",
+    "plugins"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

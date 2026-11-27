@@ -1,0 +1,215 @@
+{
+  "offerId": "1007830885913",
+  "collectedAt": "2026-11-27T13:41:12.279Z",
+  "selectedSku": {
+    "name": "【绿色成人沙发+同色脚踏】70*70*60cm&gt;窝窝沙发加厚款式【高弹饱满颗粒填充】",
+    "specDesc": "【绿色成人沙发+同色脚踏】70*70*60cm&gt;窝窝沙发加厚款式【高弹饱满颗粒填充】",
+    "purchasePrice": 89.76,
+    "stock": 828,
+    "specId": "25bd1801774d758d4d3ef310132d6484",
+    "_skuId": "6297679478341",
+    "selectionReason": "唯一同时具备『沙发本体 + 同色脚踏』且主图中出现完整配套实拍（img-04 绿色沙发+绿色脚踏）的 SKU；本体尺寸写在规格名里，素材最完整，适合做整套图。"
+  },
+  "facts": [
+    {
+      "field": "标题",
+      "value": "榻榻米沙发懒人沙发带脚踏卧室客厅阳台休闲沙发单人沙发小沙发椅",
+      "source": "01-collect.json#productName"
+    },
+    {
+      "field": "类目",
+      "value": "懒人沙发",
+      "source": "01-collect.json#sourceCategory.categoryName"
+    },
+    {
+      "field": "类目 ID",
+      "value": "201303605",
+      "source": "01-collect.json#sourceCategory.categoryId"
+    },
+    {
+      "field": "价格带",
+      "value": "17.89–89.76 元（含脚踏单件 SKU，最低价非本 SKU）",
+      "source": "01-collect.json#priceMinCny/priceMaxCny"
+    },
+    {
+      "field": "选定 SKU 价格",
+      "value": "89.76 元（采购价，非 Ozon 售价）",
+      "source": "01-collect.json#skuList.purchasePrice"
+    },
+    {
+      "field": "选定 SKU 库存",
+      "value": 828,
+      "source": "01-collect.json#skuList.stock"
+    },
+    {
+      "field": "选定 SKU 构成",
+      "value": "1 张成人款窝窝沙发 + 1 个同色脚踏",
+      "source": "01-collect.json#skuList.specDesc（『绿色成人沙发+同色脚踏』）"
+    },
+    {
+      "field": "主体材质",
+      "value": "灯芯绒（面料）",
+      "source": "01-collect.json#description（材质: 灯芯绒）"
+    },
+    {
+      "field": "填充物",
+      "value": "EPS 聚苯乙烯泡沫颗粒",
+      "source": "01-collect.json#description（内部填充物: EPS(聚苯乙烯泡沫)）"
+    },
+    {
+      "field": "填充描述",
+      "value": "高弹饱满颗粒填充 / 加厚款式",
+      "source": "01-collect.json#skuList.specDesc"
+    },
+    {
+      "field": "框架",
+      "value": "无骨架（无硬质框架）",
+      "source": "01-collect.json#description（框架: 无骨架）"
+    },
+    {
+      "field": "是否组装",
+      "value": "整装（无需组装）",
+      "source": "01-collect.json#description（是否组装: 整装）"
+    },
+    {
+      "field": "适用人群",
+      "value": "儿童、成人",
+      "source": "01-collect.json#description（适用人群: 儿童,成人；适用对象: 儿童,成人）"
+    },
+    {
+      "field": "使用场景（卖家自述）",
+      "value": "卧室、客厅、阳台",
+      "source": "01-collect.json#productName"
+    },
+    {
+      "field": "款式",
+      "value": "单人座、现代简约、多功能",
+      "source": "01-collect.json#description（样式: 单人 / 风格: 现代简约 / 功能: 多功能）"
+    },
+    {
+      "field": "重量",
+      "value": "1000 g（可疑，见 conflicts）",
+      "source": "01-collect.json#weight_g"
+    },
+    {
+      "field": "包装尺寸",
+      "value": "60*60*50 cm（仅包装参考，非本体尺寸）",
+      "source": "01-collect.json#packageSize / packageDimensions"
+    },
+    {
+      "field": "主图数量",
+      "value": 15,
+      "source": "01-collect.json#images"
+    },
+    {
+      "field": "详情图数量",
+      "value": 0,
+      "source": "01-collect.json#detailImages"
+    },
+    {
+      "field": "品牌字段",
+      "value": "AL（卖家后台填写值，页面无可验证品牌标识；不用于成图）",
+      "source": "01-collect.json#description（品牌: AL）"
+    },
+    {
+      "field": "认证",
+      "value": "未提供任何认证/检测报告字段",
+      "source": "01-collect.json 无对应字段"
+    }
+  ],
+  "dimensions": {
+    "product": {
+      "raw": "70*70*60 cm",
+      "length_cm": 70,
+      "width_cm": 70,
+      "height_cm": 60,
+      "unit": "cm",
+      "axisNote": "卖家用『*』串联三值，未注明长宽高顺序；按『宽 × 深 × 高』理解，需卖家确认后才能断言各轴含义。",
+      "source": "01-collect.json#skuList.specDesc（选定 SKU 规格名内含 70*70*60cm）",
+      "note": "这是本商品本体尺寸的唯一来源，来自规格名而非独立尺寸字段。"
+    },
+    "footstool": {
+      "raw_sofaSet": "同色脚踏（本 SKU 内未标注脚踏尺寸）",
+      "otherSkus": "【单个小绿色脚踏】30*18*15、单个大奶油白脚踏35*30*20（均未写单位，按 cm 推测，未确认）",
+      "source": "01-collect.json#skuList"
+    },
+    "packaging": {
+      "length_cm": 60,
+      "width_cm": 60,
+      "height_cm": 50,
+      "unit": "cm",
+      "source": "01-collect.json#packageDimensions",
+      "note": "包装尺寸小于本体尺寸（60<70），疑为压缩打包或字段填写有误；只作物流参考，禁止用于详情尺寸图。"
+    },
+    "note": "尺寸图只用本体尺寸 70×70×60 cm；包装 60×60×50 cm 不得出现在尺寸图中。"
+  },
+  "sellingPoints": [
+    {
+      "text": "Бескаркасное кресло-мешок с наполнением из гранул пенополистирола",
+      "evidence": "description：内部填充物 EPS(聚苯乙烯泡沫)；框架 无骨架",
+      "source": "01-collect.json#description"
+    },
+    {
+      "text": "Плотная объёмная набивка — сиденье держит форму и не проседает",
+      "evidence": "SKU 规格名『高弹饱满颗粒填充』『加厚款式』；img-05 主图展示坐垫与扶手厚实鼓包",
+      "source": "01-collect.json#skuList.specDesc；images[4]"
+    },
+    {
+      "text": "Мягкая обивка вельвет (рубчик) — приятная на ощупь, тёплая",
+      "evidence": "description：材质 灯芯绒（= вельвет/рубчик）；img-02、img-04 可见明显条绒纹理",
+      "source": "01-collect.json#description；images[1]、images[3]"
+    },
+    {
+      "text": "Широкие подлокотники и спинка с эффектом объятия",
+      "evidence": "img-05 主图用箭头标注『环抱』并指向两侧扶手与靠背；img-03/img-04 可见连续加高扶手造型（属外形描述，非参数）",
+      "source": "images[4]、images[2]、images[3]"
+    },
+    {
+      "text": "В комплекте кресло и пуф в тон — можно сразу собрать уютный уголок",
+      "evidence": "SKU 规格名『绿色成人沙发+同色脚踏』；img-04 实拍绿色沙发与同色脚踏",
+      "source": "01-collect.json#skuList.specDesc；images[3]"
+    },
+    {
+      "text": "Не требует сборки — распаковать и пользоваться",
+      "evidence": "description：是否组装 整装",
+      "source": "01-collect.json#description"
+    },
+    {
+      "text": "Подходит для спальни, гостиной и балкона",
+      "evidence": "标题『卧室客厅阳台』（卖家自述场景）",
+      "source": "01-collect.json#productName"
+    }
+  ],
+  "audience": "成人及青少年，租房/小户型/卧室阅读角、客厅补充座位、阳台休闲角；追求柔软包裹感、不想组装家具的买家。",
+  "ozanCategory": {
+    "suggestion": "Дом и сад → Мебель → Мягкая мебель → Кресла（建议挂『Кресла』，可加 подкатегория『Кресла-мешки』）",
+    "status": "建议值，需在 Ozon 卖家后台类目树中确认；采集数据未提供 Ozon 类目 ID"
+  },
+  "keywordsRu": [
+    "кресло-мешок",
+    "бескаркасное кресло",
+    "ленивое кресло",
+    "мягкое кресло для гостиной",
+    "кресло для спальни",
+    "кресло с подлокотниками",
+    "кресло вельвет",
+    "кресло-мешок с пуфом",
+    "кресло и пуф комплект",
+    "кресло для балкона",
+    "кресло для подростка",
+    "наполнитель пенополистирол",
+    "кресло без каркаса"
+  ],
+  "missing": [
+    "商品本体尺寸仅出现在规格名（70*70*60cm），无独立尺寸字段，且三轴含义未标注。",
+    "详情图 0 张：细节（拉链、内袋、底部防滑）、材质特写均无官方素材。",
+    "脚踏尺寸在本 SKU 内未标注；其他 SKU 的脚踏尺寸（30*18*15 / 35*30*20）缺单位。",
+    "无认证、检测报告、产地、承重等合规或性能数据。",
+    "无 Ozon 类目 ID 与真俄语市场调研数据（关键词为语言本地化建议，非搜索量证据）。"
+  ],
+  "conflicts": [
+    "重量 1000 g 与 70×70×60 cm 的颗粒填充沙发明显不符，疑为后台默认值，禁止写入文案与详情。",
+    "包装尺寸 60×60×50 cm 小于本体 70×70 cm，疑为压缩打包或填写错误；不得作为本体尺寸使用。",
+    "品牌字段『AL』无页面素材佐证（无 logo 图），成图不得使用品牌标识。"
+  ]
+}

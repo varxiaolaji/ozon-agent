@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Ouzan agent",
+    "description": "A six-stage 1688 pipeline: collect, analyze an Ozon reference, understand, plan, generate with external models, and verify.",
+    "detail": "docs/DETAIL.md"
+  }
+}

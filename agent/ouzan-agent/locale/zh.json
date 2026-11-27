@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "鸥赞智能体",
+    "description": "1688 商品采集、Ozon 参考分析、商品理解、套图规划、外部模型生成与交付校验的六阶段流水线。",
+    "detail": "docs/DETAIL.md"
+  }
+}

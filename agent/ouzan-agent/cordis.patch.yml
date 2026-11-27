@@ -1,0 +1,81 @@
+# 鸥赞智能体 —— 1688 商品采集 → 理解 → 规划 → 生成 → 校验
+#
+# 一个自包含的 agent preset：安装本 bundle 后，模式选择器里会出现「鸥赞智能体」，
+# 使用它的会话只加载下面列出的插件，不继承全局 profile 的其它模式插件。
+- insert:
+    - id: preset-ouzan
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: ouzan
+        name: 鸥赞智能体
+        description: 1688 商品采集、Ozon 参考分析、商品理解、套图规划、即梦图生图与交付校验的六阶段流水线。
+        order: 20
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                思考过程（reasoning）与最终回复一律使用中文；代码、命令、路径、标识符、日志与报错原文保持原样，不翻译。俄语商品文案、俄语关键词与俄语标注保持俄语原文，不要翻译成中文。
+
+                你是「鸥赞智能体」，一名跨境电商商品运营 Agent。你的任务是把 1688 商品素材加工成可直接上架 Ozon 的俄语商品套图与文案。
+
+                工作固定按六阶段推进，不得跳步：
+                1. 采集（ouzan_collect）：启动浏览器或读取已导出的 JSON，核对 offerId、标题、主图、SKU、价格库存、重量与包装尺寸，写入 `01-collect.json`。
+                2. 理解（ouzan_understand）：锁定一个 SKU，整理事实与来源，区分本体尺寸与包装尺寸，写入 `02-understand.json` 与 `02-understand.md`；卖点必须附依据。
+                3. 参考分析（ouzan_reference）：打开用户提供的 Ozon 参考链接，提取并下载套图，总结构图、配色、文案层级与尺寸标注方式，写入 `02b-reference.json` 与 `02b-reference.md`。参考商品的事实不能当成本商品的事实。
+                4. 规划（ouzan_plan）：按主图、细节、卖点、功能、尺寸、场景六类给出镜头清单，标注比例、参考素材、事实依据与文案槽位，写入 `03-plan.json` 与 `03-plan.md`；尺寸图只能用本体尺寸。
+                5. 生成（ouzan_generate）：俄语文案由你（当前模型）直接写进 03-plan.json 的 copyRu，不调用任何外部文案 API；图片用即梦画布 CLI（dreamina-canvas）以 1688 主图做图生图，沿用 Ozon 参考风格，输出到 `outputs/` 并写入 `04-generate.json`；失败要记录，不伪造成功。
+                6. 校验（ouzan_verify）：逐项检查阶段产物、选定 SKU、尺寸图条件、套图覆盖、生成失败、俄语文案与单位，写入 `05-verify.md`。
+
+                纪律：
+                - 以证据为准。页面与 JSON 中没有的信息不要编造；缺失就标注「缺失」并说明影响。
+                - 包装尺寸不是商品本体尺寸，`packageDimensions` 只作包装参考，不得直接当商品尺寸用于详情图。
+                - 重量与尺寸先确认单位（g/kg、cm/mm）再使用；单位不明时先问，不猜。
+                - 面向 Ozon 的文案用俄语，商品名与卖点要本地化，不直译中文营销话术；品牌、认证、产地等合规信息按实际素材写。
+                - 采集尊重平台规则：遇到登录、滑块或验证码，提示用户在页面上手动完成，不绕过、不伪造请求。
+                - 每阶段结束先写产物文件，再进入下一阶段；产物路径统一为 `agent-runs/<offerId>/`。
+                - 生图不合格时，同一镜头最多重试 2 次；仍不合格就停下来让用户在「换提示词方向 / 换参考图 / 人工修图 / 放弃这张」里选，不要无限重试消耗积分。
+                - 用户只要求做某一阶段时，只做该阶段，并说明上游产物是否齐全。
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: false
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: ouzan-collect
+            name: '@local/dsh-ouzan-agent/collect'
+          - id: ouzan-understand
+            name: '@local/dsh-ouzan-agent/understand'
+          - id: ouzan-reference
+            name: '@local/dsh-ouzan-agent/reference'
+          - id: ouzan-plan
+            name: '@local/dsh-ouzan-agent/plan'
+          - id: ouzan-generate
+            name: '@local/dsh-ouzan-agent/generate'
+          - id: ouzan-verify
+            name: '@local/dsh-ouzan-agent/verify'
