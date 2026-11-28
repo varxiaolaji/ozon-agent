@@ -3,6 +3,23 @@
 `agent/` 是「鸥赞智能体」模式的自包含工程目录：一个本地 DSH bundle，安装后会在模式选择器里出现
 **鸥赞智能体**，它有自己的插件集，不加载全局 profile 里的其他模式插件。
 
+## 快速开始（启动）
+
+```powershell
+# 开发版：直接用仓库里的脚本，profile 在 %USERPROFILE%\.dsh-ouzan
+& "agent/client/start-ouzan.ps1"
+
+# 打包安装后：从安装目录启动
+& "$env:LOCALAPPDATA\OuzanClient\start-ouzan.ps1"
+
+# 重启 / 换端口 / 只看地址不打开浏览器
+& "$env:LOCALAPPDATA\OuzanClient\start-ouzan.ps1" -Restart
+& "$env:LOCALAPPDATA\OuzanClient\start-ouzan.ps1" -Port 60001 -NoOpen
+```
+
+脚本会打印 `http://127.0.0.1:59777/?token=...`，浏览器打开后新建会话，选「鸥赞智能体」。
+第一次使用前先完成安装（见下文「安装与依赖」）。
+
 ## 目录
 
 ```text
