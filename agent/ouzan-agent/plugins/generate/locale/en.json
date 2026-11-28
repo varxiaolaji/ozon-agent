@@ -1,6 +1,0 @@
-{
-  "meta": {
-    "title": "Generate",
-    "description": "Turns the shot list into image job skeletons: prompts, ratios, references and Russian copy slots."
-  }
-}

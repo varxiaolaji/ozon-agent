@@ -1,6 +1,0 @@
-{
-  "meta": {
-    "title": "Collect",
-    "description": "Launches Chrome, opens a 1688 product page, asks the user to sign in when challenged, and writes a normalized 01-collect.json."
-  }
-}
